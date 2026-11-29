@@ -20,6 +20,8 @@
     h1 { font-size: 26px; margin: 16px 0 4px; }
     .calif { color: #1E88E5; font-weight: 700; margin: 4px 0; }
     .cat { opacity: .7; margin: 0 0 10px; }
+    .zona { background: #E3F2FD; color: #0D47A1; border-radius: 14px; padding: 10px 12px;
+            font-size: 14px; margin: 6px 0 12px; }
     .desc { text-align: left; line-height: 1.45; white-space: pre-line; }
     .btn { display: block; padding: 15px; border-radius: 28px; margin-top: 12px;
            text-decoration: none; font-weight: 700; font-size: 16px;
@@ -36,6 +38,7 @@
     <h1 id="nombre">Cargando…</h1>
     <p id="calif" class="calif"></p>
     <p id="cat" class="cat"></p>
+    <p id="zona" class="zona" hidden></p>
     <p id="desc" class="desc"></p>
     <a id="abrir" class="btn principal" href="#">📍 Abrir en UBI</a>
     <a id="ir" class="btn" href="#" hidden>🧭 Cómo llegar</a>
@@ -55,7 +58,8 @@
       estetica: "💈 Estética / barbería", papeleria: "📚 Papelería", veterinaria: "🐾 Veterinaria",
       lavanderia: "🧺 Lavandería", electronica: "📱 Electrónica / celulares", muebleria: "🛋️ Mueblería",
       gimnasio: "💪 Gimnasio", consultorio: "🩺 Consultorio / salud", floreria: "💐 Florería",
-      servicios_hogar: "🏠 Servicios del hogar", otro: "📍 Otro"
+      servicios_hogar: "🏠 Servicios del hogar", repartidor: "🛵 Repartidores y mandaditos",
+      otro: "📍 Otro"
     };
 
     const id = new URLSearchParams(location.search).get("id") || "";
@@ -101,13 +105,28 @@
         const foto = (n.fotos && n.fotos[0]) || n.foto_pin_url;
         if (foto) { $("foto").src = foto; $("foto").hidden = false; }
 
-        $("ir").href = "https://www.google.com/maps/dir/?api=1&destination=" + n.lat + "," + n.lon;
-        $("ir").hidden = false;
+        // Solo los negocios con ubicación exacta muestran "Cómo llegar"
+        const modo = n.modo_ubicacion || "exacta";
+        const colonia = n.colonia || "";
+        if (modo === "exacta") {
+          $("ir").href = "https://www.google.com/maps/dir/?api=1&destination=" + n.lat + "," + n.lon;
+          $("ir").hidden = false;
+        } else if (modo === "colonia") {
+          $("zona").textContent = "📍 Zona aproximada" + (colonia ? " · " + colonia : "") +
+            ". Pídele su ubicación por WhatsApp.";
+          $("zona").hidden = false;
+        } else {
+          $("zona").textContent = "🛵 Solo servicio a domicilio" + (colonia ? " · " + colonia : "");
+          $("zona").hidden = false;
+        }
 
         if (n.whatsapp) {
           const num = n.whatsapp.length === 10 ? "52" + n.whatsapp : n.whatsapp;
-          $("wa").href = "https://wa.me/" + num + "?text=" +
-            encodeURIComponent("Hola, vi tu negocio " + n.nombre + " en UBI 📍");
+          const texto = modo === "colonia"
+            ? "Hola, vi tu negocio " + n.nombre + " en UBI 📍 ¿Me compartes tu ubicación para visitarte?"
+            : "Hola, vi tu negocio " + n.nombre + " en UBI 📍";
+          $("wa").href = "https://wa.me/" + num + "?text=" + encodeURIComponent(texto);
+          $("wa").textContent = modo === "colonia" ? "💬 Pedir ubicación por WhatsApp" : "💬 WhatsApp";
           $("wa").hidden = false;
         }
       })
