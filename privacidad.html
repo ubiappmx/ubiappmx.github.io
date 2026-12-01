@@ -44,6 +44,9 @@
       espacio privado, solo las pueden abrir las dos partes con un enlace temporal y se borran a los 7 días.
       Los mensajes se borran automáticamente a los 7 días (las citas pendientes y los pedidos en proceso, hasta que terminan; máximo 30 días). Si alguien reporta una conversación,
       se guarda una copia de sus últimos mensajes para que el equipo de moderación la revise.</li>
+    <li><b>Notificaciones:</b> si las permites, guardamos un identificador de tu celular (token de Firebase)
+      para avisarte de mensajes, pedidos, citas y cotizaciones. El aviso solo lleva el nombre de quien te escribe y
+      un texto corto. Al cerrar sesión o borrar tu cuenta se elimina; puedes apagarlas en los ajustes de tu celular.</li>
     <li><b>Favoritos:</b> los negocios que guardas con la ☆. Solo tú ves tu lista; el negocio no sabe quién lo guardó.</li>
     <li><b>Estadísticas de negocios:</b> contamos cuántas veces al día se ve la tarjeta de un negocio y se tocan
       sus botones (WhatsApp, llamar, cómo llegar, mensaje, compartir). Solo guardamos el total por día, no quién
@@ -72,7 +75,8 @@
   <p>No vendemos tus datos. Usamos proveedores que nos ayudan a operar el servicio:</p>
   <ul>
     <li><b>Supabase</b> (base de datos, cuentas y fotos; servidores en Estados Unidos).</li>
-    <li><b>Google</b> (inicio de sesión, servicios de ubicación y Google Play).</li>
+    <li><b>Google</b> (inicio de sesión, servicios de ubicación, Google Play y Firebase Cloud Messaging
+      para las notificaciones).</li>
     <li><b>OpenFreeMap</b> (mapas) y <b>GitHub Pages</b> (página web).</li>
     <li>Un servicio de notificaciones para avisar al equipo de moderación sobre reportes
       (solo incluye el nombre del negocio o el texto reportado).</li>
